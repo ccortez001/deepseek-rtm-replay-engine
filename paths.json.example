@@ -1,0 +1,13 @@
+{
+  "orb_bot_github": "https://github.com/ccortez001/ORB-trading-Bot",
+  "orb_bot_root": "C:\\path\\to\\ORB-trading-Bot",
+  "nq_5m_csv": "data/MNQ_5m_RTH_local.csv",
+  "results_dir": "results",
+  "issue_bank_dir": "issue_bank",
+  "defaults": {
+    "capital": 100000,
+    "slippage_points": 1.0,
+    "entry_tf": 15,
+    "spread_ticks": 0
+  }
+}

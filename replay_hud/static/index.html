@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ORB Replay HUD</title>
+  <link rel="stylesheet" href="/static/replay.css" />
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>ORB Replay HUD</h1>
+      <span class="muted" id="bot-strategy">Loading bot policy…</span>
+    </div>
+    <div class="params">
+      <label>Capital <input type="text" id="capital" inputmode="numeric" value="100,000" /></label>
+      <label>Slippage (pts) <input type="number" id="slippage" value="1" step="0.25" min="0" /></label>
+      <button type="button" id="btn-reload" class="btn primary">Load session</button>
+    </div>
+  </header>
+
+  <section class="controls">
+    <button type="button" id="btn-prev" class="btn" title="Previous session">◀ Prev day</button>
+    <input type="date" id="session-date" />
+    <button type="button" id="btn-next" class="btn" title="Next session">Next day ▶</button>
+    <button type="button" id="btn-random" class="btn" title="Jump to a random trading day">Random day</button>
+    <span class="sep">|</span>
+    <button type="button" id="btn-play" class="btn primary">▶ Play</button>
+    <button type="button" id="btn-pause" class="btn">⏸ Pause</button>
+    <button type="button" id="btn-step" class="btn">⏭ Step</button>
+    <label>Speed
+      <select id="speed">
+        <option value="1">1×</option>
+        <option value="5" selected>5×</option>
+        <option value="20">20×</option>
+        <option value="50">50×</option>
+      </select>
+    </label>
+    <input type="range" id="scrubber" min="0" max="0" value="0" class="scrubber" />
+    <span id="bar-clock" class="bar-clock">—</span>
+    <span class="sep">|</span>
+    <button type="button" id="btn-issues" class="btn warn">Issue days</button>
+    <button type="button" id="btn-jump-issue" class="btn warn hidden">Next issue ▶</button>
+  </section>
+
+  <div id="error-banner" class="error-banner hidden"></div>
+
+  <main class="layout">
+    <div class="main-column">
+      <section class="panel chart-panel">
+        <div class="chart-legend" aria-hidden="true">
+          <span class="leg orb-leg">ORB High / Low</span>
+          <span class="leg entry-leg">▲ Entry</span>
+          <span class="leg scale-leg">● Scale</span>
+          <span class="leg stop-leg">▼ Stop / HWM trail / EOD</span>
+          <span class="leg muted-leg">9:00 AM – 5:00 PM ET</span>
+        </div>
+        <div class="chart-wrap">
+          <div id="ohlc-legend" class="ohlc-legend hidden" aria-live="polite"></div>
+          <div id="price-chart" class="chart-mount"></div>
+        </div>
+      </section>
+
+      <section class="logs-row">
+        <div class="panel log-panel fills-panel">
+          <h3>Fills <span class="h3-hint">broker executions only</span></h3>
+          <div id="exec-table-wrap" class="exec-table-wrap">
+            <table id="exec-table" class="exec-table">
+              <thead><tr><th>Time</th><th>Fill</th><th>Qty</th><th>Price</th><th>Leg PnL</th><th>Equity</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel log-panel session-log-panel">
+          <h3>Session log <span class="h3-hint">decisions &amp; P/L</span></h3>
+          <ul id="event-log" class="event-log scroll-log"></ul>
+        </div>
+      </section>
+    </div>
+
+    <aside class="panel side-panel">
+      <div class="session-meta" id="session-meta">Select a session</div>
+      <div id="trade-explanation" class="trade-explanation hidden"></div>
+      <div class="stat-grid" id="stat-grid"></div>
+      <h3>Session equity</h3>
+      <div class="stat-grid equity-grid" id="equity-grid"></div>
+      <ul id="equity-log" class="equity-log"></ul>
+      <h3>Issues</h3>
+      <ul id="issue-log" class="issue-log"></ul>
+    </aside>
+  </main>
+
+  <script src="/static/replay.js?v=20260627b"></script>
+</body>
+</html>

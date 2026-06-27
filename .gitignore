@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+.venv/
+venv/
+.env
+*.log
+
+# Local machine paths (use paths.json.example)
+paths.json
+
+# Build / runtime artifacts
+share_staging/
+results/
+issue_bank/runs/
+issue_bank/sessions/
+issue_bank/index.json
+issue_bank/issues.jsonl
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

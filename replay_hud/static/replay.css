@@ -1,0 +1,408 @@
+:root {
+  --bg: #0b0f14;
+  --panel: #121a24;
+  --border: #1e2a38;
+  --text: #e8eef4;
+  --muted: #8fa3b8;
+  --accent: #3d8bfd;
+  --green: #3dd68c;
+  --red: #f07178;
+  --warn: #e6b450;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand h1 { margin: 0; font-size: 1.15rem; }
+.muted { color: var(--muted); font-size: 0.85rem; }
+
+.params { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.params label { font-size: 0.85rem; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.params input, .controls select, .controls input[type="date"] {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.sep { color: var(--border); }
+.scrubber { flex: 1; min-width: 120px; max-width: 400px; }
+.bar-clock { font-variant-numeric: tabular-nums; min-width: 100px; color: var(--accent); }
+
+.btn {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: #1a3a5c; border-color: var(--accent); }
+.btn.warn { border-color: var(--warn); color: var(--warn); }
+.hidden { display: none !important; }
+
+.error-banner {
+  margin: 8px 20px 0;
+  padding: 10px 14px;
+  background: #3a1518;
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  color: #ffb4b8;
+  font-size: 0.9rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 12px;
+  padding: 12px 20px 20px;
+  height: calc(100vh - 120px);
+  min-height: 0;
+}
+
+.main-column {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 12px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.chart-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.logs-row {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.95fr) minmax(380px, 1.35fr);
+  gap: 12px;
+  height: clamp(200px, 34vh, 340px);
+  min-height: 200px;
+}
+
+.log-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 10px 12px;
+  overflow: hidden;
+}
+
+.log-panel h3,
+.side-panel h3 {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.log-panel h3 .h3-hint,
+.side-panel h3 .h3-hint {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.scroll-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding: 4px 2px 0;
+}
+.chart-legend .leg { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend .orb-leg::before { content: ""; width: 18px; height: 3px; background: #f0b429; display: inline-block; }
+.chart-legend .entry-leg { color: var(--green); }
+.chart-legend .scale-leg { color: var(--warn); }
+.chart-legend .stop-leg { color: var(--red); }
+.chart-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+}
+
+.chart-mount {
+  flex: 1;
+  width: 100%;
+  min-height: 260px;
+}
+
+.ohlc-legend {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  z-index: 5;
+  pointer-events: none;
+  background: rgba(18, 26, 36, 0.94);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.ohlc-legend .ohlc-time {
+  color: var(--muted);
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+}
+
+.ohlc-legend .ohlc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ohlc-legend .ohlc-cell {
+  display: inline-flex;
+  gap: 4px;
+  align-items: baseline;
+}
+
+.ohlc-legend .ohlc-cell .lbl {
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+.ohlc-legend .ohlc-cell b {
+  font-weight: 600;
+}
+
+.ohlc-legend b.up { color: var(--green); }
+.ohlc-legend b.down { color: var(--red); }
+
+.exec-table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.exec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.exec-table th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}
+.exec-table td {
+  padding: 5px 6px;
+  border-bottom: 1px solid #1a2430;
+  vertical-align: top;
+}
+.exec-table tr.visible td { color: var(--text); }
+.exec-table tr.entry td:nth-child(2) { color: var(--green); }
+.exec-table tr.scale td:nth-child(2) { color: var(--warn); }
+.exec-table tr.stop td:nth-child(2), .exec-table tr.hwm_stop td:nth-child(2) { color: var(--red); }
+.exec-table tr.orb-row td:nth-child(2) { color: #f0b429; }
+.event-log li.orb-forming { border-left-color: #f0b429; color: #f0d080; }
+.event-log li.entry-check { border-left-color: #a78bfa; color: #c4b5fd; }
+.event-log li.entry-inside { border-left-color: #8fa3b8; color: #b8c0cc; }
+.event-log li.entry-signal-long { border-left-color: var(--green); color: #8ce8b0; }
+.event-log li.entry-signal-short { border-left-color: var(--red); color: #f0a0a0; }
+.event-log li.entry-blocked { border-left-color: var(--warn); color: #f0d080; }
+.event-log li.entry-muted { border-left-color: #4b5563; color: var(--muted); }
+.event-log li.no_trade { border-left-color: var(--warn); color: #f0d080; font-weight: 600; }
+.event-log li.no_trade_summary { border-left-color: var(--warn); color: #e8c878; font-weight: 600; }
+.event-log li.equity-entry { border-left-color: var(--accent); color: #9ec5f0; }
+.event-log li.orb_complete { border-left-color: #f0b429; }
+.event-log li.equity-win { border-left-color: var(--green); color: #8ce8b0; }
+.event-log li.equity-loss { border-left-color: var(--red); color: #f0a0a0; }
+.event-log li.equity-flat { border-left-color: var(--muted); }
+.exec-table tr.win td:nth-child(5) { color: var(--green); }
+.exec-table tr.loss td:nth-child(5) { color: var(--red); }
+
+.side-panel {
+  overflow-y: auto;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.side-panel h3:not(:first-of-type) { margin-top: 14px; }
+
+.session-meta { font-size: 0.95rem; line-height: 1.5; }
+
+.trade-explanation {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg);
+  border-left: 3px solid var(--accent);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.trade-explanation.traded { border-left-color: var(--green); }
+.trade-explanation.no_trade { border-left-color: var(--muted); }
+.trade-explanation.skipped { border-left-color: var(--warn); }
+.trade-explanation .exp-headline {
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+}
+.trade-explanation .exp-body { color: var(--text); }
+.trade-explanation .exp-rule {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.stat-box {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.stat-box .label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+.stat-box .value { font-size: 1rem; font-weight: 600; }
+.stat-box .value.pos { color: var(--green); }
+.stat-box .value.neg { color: var(--red); }
+.equity-grid { margin-bottom: 8px; }
+.equity-log {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: 0.78rem;
+  max-height: 140px;
+  overflow-y: auto;
+}
+.equity-log li {
+  padding: 5px 8px;
+  border-left: 3px solid var(--border);
+  margin-bottom: 4px;
+  background: var(--bg);
+  border-radius: 0 6px 6px 0;
+  color: var(--muted);
+}
+.equity-log li.visible { color: var(--text); }
+.equity-log li.equity-start { border-left-color: var(--accent); }
+.equity-log li.equity-entry { border-left-color: #4a9eff; }
+.equity-log li.equity-win { border-left-color: var(--green); }
+.equity-log li.equity-loss { border-left-color: var(--red); }
+.equity-log li.equity-end { border-left-color: var(--warn); font-weight: 600; }
+
+.equity-grid .equity-status {
+  grid-column: 1 / -1;
+  font-size: 0.78rem;
+  padding: 6px 10px;
+  margin-bottom: 2px;
+  border-radius: 6px;
+  background: var(--bg);
+}
+.equity-status.open { color: var(--warn); }
+.equity-status.flat { color: var(--muted); }
+.equity-status.pos { color: var(--green); }
+.equity-status.neg { color: var(--red); }
+
+.event-log, .issue-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+.event-log li, .issue-log li {
+  padding: 7px 10px;
+  border-left: 3px solid var(--border);
+  margin-bottom: 4px;
+  background: var(--bg);
+  border-radius: 0 6px 6px 0;
+}
+.event-log li.visible { border-left-color: var(--accent); }
+.event-log li.entry { border-left-color: var(--green); }
+.event-log li.stop, .issue-log li.error { border-left-color: var(--red); }
+.event-log li.scale { border-left-color: var(--warn); }
+.issue-log li.warning { border-left-color: var(--warn); }
+
+.badge-issue {
+  display: inline-block;
+  background: #4a3000;
+  color: var(--warn);
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: calc(100vh - 120px);
+  }
+  .main-column { overflow: visible; }
+  .logs-row {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .fills-panel { height: 220px; }
+  .session-log-panel { height: 280px; }
+  .chart-mount { height: 400px; flex: none; }
+}

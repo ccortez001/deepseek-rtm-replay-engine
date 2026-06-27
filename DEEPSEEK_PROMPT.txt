@@ -1,0 +1,14 @@
+I'm sharing an ORB futures replay HUD shell for code review. Please read SHARE_FOR_ANALYSIS.md first.
+
+Context:
+- This is a thin local replay UI around a separate GitHub bot (ORB-trading-Bot v2.8.0). Strategy/trade logic must NOT be reimplemented in the shell — it goes through replay_hud/bot_bridge.py.
+- Data: MNQ 5m RTH CSV (~365k bars, 2008–2026) in data/
+- Sample session JSON: samples/session_2024-06-12_sample.json
+
+Please analyze:
+1. Architecture — is the shell thin enough? Any duplicated bot logic?
+2. replay.js — chart annotations, equity/MTM panel, scrub/play correctness
+3. session_builder.py + server.py — API design and performance with large CSV
+4. Gaps for testing without the full bot repo
+
+The bot repo is NOT in this zip; link: https://github.com/ccortez001/ORB-trading-Bot

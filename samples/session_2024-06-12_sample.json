@@ -1,0 +1,939 @@
+{
+  "session_date": "2024-06-12",
+  "data_source": "C:\\Users\\Trader\\Desktop\\Cashley ORB +Replay-Local\\data\\MNQ_5m_RTH_local.csv",
+  "bar_interval": "5m",
+  "session_window": "RTH 09:30-16:00 ET",
+  "strategy_config": {
+    "symbol": "MNQ",
+    "orb_preset": "15m",
+    "orb_duration_mins": 15,
+    "orb_start": [
+      9,
+      30
+    ],
+    "orb_end": [
+      9,
+      45
+    ],
+    "orb_window_label": "9:30\u20139:45 ET",
+    "entry_tf_min": 15,
+    "max_trades_day": 1,
+    "breakout_buffer_ticks": 2,
+    "allow_reversal": false,
+    "scale_slot_tier_mults": [
+      0.33,
+      0.66,
+      1.0
+    ],
+    "scale_tier_mults": [
+      0.33,
+      0.66,
+      1.0
+    ],
+    "scale_limit_tier_mults": [
+      0.33,
+      0.66
+    ],
+    "scale_alloc_mode": "proportional",
+    "scale_pct_t1": 0.1,
+    "scale_pct_t2": 0.1,
+    "runner_slot": 3,
+    "runner_trail_after_scale": 1,
+    "runner_trail_hwm_ticks": 4,
+    "scale_exit_label": "10%/10% peel @ 33%/66% OR, rest runner HWM 4t@1",
+    "primary_entry_end": [
+      14,
+      30
+    ],
+    "no_trade_shutdown": [
+      14,
+      30
+    ],
+    "eod_close": [
+      15,
+      45
+    ],
+    "entry_window_label": "9:45\u201314:30 ET",
+    "label": "MNQ 15m \u00b7 breakout +2t \u00b7 1 trade/day \u00b7 entry 9:45\u201314:30 ET \u00b7 10%/10% peel @ 33%/66% OR, rest runner HWM 4t@1",
+    "dir_filter": true,
+    "avoid_wednesday": false,
+    "min_orb_range": 40.0,
+    "runner_trail_mode": "hwm",
+    "orb_stop_buffer_ticks": 2,
+    "max_daily_loss_pct": null,
+    "execution_logic_fingerprint": "2b2479fa87164c12",
+    "risk_pct": 4.0,
+    "validation_drawdown_limit_pct": 32.0,
+    "validation_drawdown_warn_pct": 25.0,
+    "orb_bot_root": "C:\\Users\\Trader\\Documents\\GitHub\\ORB-trading-Bot",
+    "orb_config_path": "C:\\Users\\Trader\\Documents\\GitHub\\ORB-trading-Bot\\orb_config.py",
+    "bot_version": "2.8.0"
+  },
+  "bot_config_path": "C:\\Users\\Trader\\Documents\\GitHub\\ORB-trading-Bot\\orb_config.py",
+  "chart_window": {
+    "from": 1718197200,
+    "to": 1718226000
+  },
+  "orb_window": {
+    "from": 1718199000,
+    "to": 1718199900
+  },
+  "orb_levels": {
+    "high": 20846.21,
+    "low": 20731.98,
+    "range": 114.23,
+    "close": 20845.67,
+    "long_bias": true
+  },
+  "weekday": "Wednesday",
+  "skipped_wednesday": false,
+  "has_trade": true,
+  "trade_explanation": {
+    "outcome": "traded",
+    "headline": "Took a LONG at 10:00 AM ET",
+    "body": "At 10:00 AM ET, a 15m bar closed above ORB high by at least 2 ticks (0.50 pts) \u2014 the breakout entry rule. Direction filter: ORB closed above midpoint \u2192 LONG bias, so only longs were allowed. Stop placed at ORB low; max 1 trade per day.",
+    "rule": "15m ORB breakout"
+  },
+  "entry_checks": [
+    {
+      "time": 1718201700,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "10:15 AM ET \u2014 LONG breakout on 15m close 20,879.4 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718202600,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "10:30 AM ET \u2014 LONG breakout on 15m close 20,911.5 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718203500,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "10:45 AM ET \u2014 LONG breakout on 15m close 20,895.7 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718204400,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "11:00 AM ET \u2014 LONG breakout on 15m close 20,880.2 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718205300,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "11:15 AM ET \u2014 LONG breakout on 15m close 20,891.4 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718206200,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "11:30 AM ET \u2014 LONG breakout on 15m close 20,896.2 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718207100,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "11:45 AM ET \u2014 LONG breakout on 15m close 20,888.5 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718208000,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "12:00 PM ET \u2014 LONG breakout on 15m close 20,873.8 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718208900,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "12:15 PM ET \u2014 LONG breakout on 15m close 20,873.0 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718209800,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "12:30 PM ET \u2014 LONG breakout on 15m close 20,865.7 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718210700,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "12:45 PM ET \u2014 LONG breakout on 15m close 20,878.8 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718211600,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "1:00 PM ET \u2014 LONG breakout on 15m close 20,888.2 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718212500,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "1:15 PM ET \u2014 LONG breakout on 15m close 20,893.3 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718213400,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "1:30 PM ET \u2014 LONG breakout on 15m close 20,873.5 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718214300,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "1:45 PM ET \u2014 LONG breakout on 15m close 20,875.9 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718215200,
+      "kind": "entry_check",
+      "verdict": "after_trade",
+      "message": "2:00 PM ET \u2014 no new entry. Trade already taken at 10:00 AM ET."
+    },
+    {
+      "time": 1718216100,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "LAST ENTRY CHANCE \u2014 2:15 PM ET \u2014 LONG breakout on 15m close 20,881.8 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718217000,
+      "kind": "entry_check",
+      "verdict": "outside_window",
+      "message": "2:30 PM ET \u2014 15m close 20,873.5. Entry window ended at 2:30 PM; not evaluated."
+    },
+    {
+      "time": 1718217900,
+      "kind": "entry_check",
+      "verdict": "outside_window",
+      "message": "2:45 PM ET \u2014 15m close 20,852.1. Entry window ended at 2:30 PM; not evaluated."
+    },
+    {
+      "time": 1718218800,
+      "kind": "entry_check",
+      "verdict": "outside_window",
+      "message": "3:00 PM ET \u2014 15m close 20,899.2. Entry window ended at 2:30 PM; not evaluated."
+    },
+    {
+      "time": 1718219700,
+      "kind": "entry_check",
+      "verdict": "outside_window",
+      "message": "3:15 PM ET \u2014 15m close 20,949.5. Entry window ended at 2:30 PM; not evaluated."
+    },
+    {
+      "time": 1718220600,
+      "kind": "entry_check",
+      "verdict": "outside_window",
+      "message": "3:30 PM ET \u2014 15m close 20,824.5. Entry window ended at 2:30 PM; not evaluated."
+    },
+    {
+      "time": 1718221500,
+      "kind": "entry_check",
+      "verdict": "outside_window",
+      "message": "3:45 PM ET \u2014 15m close 20,858.0. Entry window ended at 2:30 PM; not evaluated."
+    }
+  ],
+  "decision_log": [
+    {
+      "time": 1718199900,
+      "kind": "orb_set",
+      "verdict": "orb_complete",
+      "message": "ORB set \u2014 high 20,846.2 \u00b7 low 20,732.0 \u00b7 range 114.2 pts \u00b7 LONG bias (ORB close above midpoint)."
+    },
+    {
+      "time": 1718200800,
+      "kind": "trade_taken",
+      "verdict": "taken_long",
+      "message": "TRADE TAKEN \u2014 LONG on 15m close 20,863.3. Bias LONG \u00b7 broke ORB high + 2 ticks (0.50 pts)."
+    },
+    {
+      "time": 1718201700,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "10:15 AM ET \u2014 LONG breakout on 15m close 20,879.4 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718202600,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "10:30 AM ET \u2014 LONG breakout on 15m close 20,911.5 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718203500,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "10:45 AM ET \u2014 LONG breakout on 15m close 20,895.7 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718204400,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "11:00 AM ET \u2014 LONG breakout on 15m close 20,880.2 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718205300,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "11:15 AM ET \u2014 LONG breakout on 15m close 20,891.4 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718206200,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "11:30 AM ET \u2014 LONG breakout on 15m close 20,896.2 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718207100,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "11:45 AM ET \u2014 LONG breakout on 15m close 20,888.5 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718208000,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "12:00 PM ET \u2014 LONG breakout on 15m close 20,873.8 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718208900,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "12:15 PM ET \u2014 LONG breakout on 15m close 20,873.0 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718209800,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "12:30 PM ET \u2014 LONG breakout on 15m close 20,865.7 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718210700,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "12:45 PM ET \u2014 LONG breakout on 15m close 20,878.8 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718211600,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "1:00 PM ET \u2014 LONG breakout on 15m close 20,888.2 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718212500,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "1:15 PM ET \u2014 LONG breakout on 15m close 20,893.3 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718213400,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "1:30 PM ET \u2014 LONG breakout on 15m close 20,873.5 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718214300,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "1:45 PM ET \u2014 LONG breakout on 15m close 20,875.9 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718215200,
+      "kind": "entry_check",
+      "verdict": "after_trade",
+      "message": "2:00 PM ET \u2014 no new entry. Trade already taken at 10:00 AM ET."
+    },
+    {
+      "time": 1718216100,
+      "kind": "entry_check",
+      "verdict": "ignored_after_trade",
+      "message": "LAST ENTRY CHANCE \u2014 2:15 PM ET \u2014 LONG breakout on 15m close 20,881.8 ignored. Already in/traded since 10:00 AM ET (max 1 trade/day)."
+    },
+    {
+      "time": 1718217000,
+      "kind": "entry_check",
+      "verdict": "outside_window",
+      "message": "2:30 PM ET \u2014 15m close 20,873.5. Entry window ended at 2:30 PM; not evaluated."
+    },
+    {
+      "time": 1718217900,
+      "kind": "entry_check",
+      "verdict": "outside_window",
+      "message": "2:45 PM ET \u2014 15m close 20,852.1. Entry window ended at 2:30 PM; not evaluated."
+    },
+    {
+      "time": 1718218800,
+      "kind": "entry_check",
+      "verdict": "outside_window",
+      "message": "3:00 PM ET \u2014 15m close 20,899.2. Entry window ended at 2:30 PM; not evaluated."
+    },
+    {
+      "time": 1718219700,
+      "kind": "entry_check",
+      "verdict": "outside_window",
+      "message": "3:15 PM ET \u2014 15m close 20,949.5. Entry window ended at 2:30 PM; not evaluated."
+    },
+    {
+      "time": 1718220600,
+      "kind": "entry_check",
+      "verdict": "outside_window",
+      "message": "3:30 PM ET \u2014 15m close 20,824.5. Entry window ended at 2:30 PM; not evaluated."
+    },
+    {
+      "time": 1718221500,
+      "kind": "entry_check",
+      "verdict": "outside_window",
+      "message": "3:45 PM ET \u2014 15m close 20,858.0. Entry window ended at 2:30 PM; not evaluated."
+    }
+  ],
+  "session_notes": [],
+  "session_close_notes": [],
+  "entry_window_end": 1718217000,
+  "no_trade_reason": null,
+  "fills": [
+    {
+      "time": 1718200800,
+      "side": "entry",
+      "label": "ORB-L",
+      "qty": 15,
+      "price": 20864.25,
+      "leg_pnl": 0.0,
+      "equity": 100000
+    },
+    {
+      "time": 1718202300,
+      "side": "exit",
+      "label": "Scale 0.33x OR",
+      "qty": 1,
+      "price": 20901.75,
+      "leg_pnl": 74.3,
+      "equity": 100074.3,
+      "cum_pnl": 74.3,
+      "cum_pct": 0.0743,
+      "peak_equity": 100074.3,
+      "drawdown_pct": 0.0,
+      "max_drawdown_pct": 0.0
+    },
+    {
+      "time": 1718202600,
+      "side": "exit",
+      "label": "HWM trail stop (runner)",
+      "qty": 14,
+      "price": 20914.0,
+      "leg_pnl": 1383.2,
+      "equity": 101457.5,
+      "cum_pnl": 1457.5,
+      "cum_pct": 1.4575,
+      "peak_equity": 101457.5,
+      "drawdown_pct": 0.0,
+      "max_drawdown_pct": 0.0
+    }
+  ],
+  "equity_log": [
+    {
+      "time": 1718199000,
+      "side": "start",
+      "outcome": "START",
+      "leg_pnl": 0.0,
+      "cum_pnl": 0.0,
+      "cum_pct": 0.0,
+      "equity": 100000,
+      "peak_equity": 100000,
+      "drawdown_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "message": "Session start \u2014 equity $100,000"
+    },
+    {
+      "time": 1718200800,
+      "side": "entry",
+      "outcome": "ENTRY",
+      "leg_pnl": 0.0,
+      "cum_pnl": 0.0,
+      "cum_pct": 0.0,
+      "equity": 100000,
+      "peak_equity": 100000,
+      "drawdown_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "message": "ENTERED ORB-L 15x @ 20,864.25 \u2014 session $0 (open) \u00b7 risk $3,982 \u00b7 equity $100,000"
+    },
+    {
+      "time": 1718202300,
+      "side": "exit",
+      "label": "Scale 0.33x OR",
+      "qty": 1,
+      "price": 20901.75,
+      "leg_pnl": 74.3,
+      "equity": 100074.3,
+      "cum_pnl": 74.3,
+      "cum_pct": 0.0743,
+      "peak_equity": 100074.3,
+      "drawdown_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "outcome": "WIN",
+      "message": "WIN $+74 on Scale 0.33x OR \u2014 session $+74 (+0.07%) \u00b7 equity $100,074 \u00b7 R:R +0.02"
+    },
+    {
+      "time": 1718202600,
+      "side": "exit",
+      "label": "HWM trail stop (runner)",
+      "qty": 14,
+      "price": 20914.0,
+      "leg_pnl": 1383.2,
+      "equity": 101457.5,
+      "cum_pnl": 1457.5,
+      "cum_pct": 1.4575,
+      "peak_equity": 101457.5,
+      "drawdown_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "outcome": "WIN",
+      "message": "WIN $+1,383 on HWM trail stop (runner) \u2014 HWM trails the session high/low on runner contracts after scale fills \u2014 session $+1,458 (+1.46%) \u00b7 equity $101,458 \u00b7 R:R +0.37"
+    },
+    {
+      "time": 1718222100,
+      "side": "summary",
+      "outcome": "SESSION_END",
+      "leg_pnl": 0.0,
+      "cum_pnl": 1457.5,
+      "cum_pct": 1.4575,
+      "equity": 101457.5,
+      "peak_equity": 101457.5,
+      "drawdown_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "wins": 2,
+      "losses": 0,
+      "win_rate_pct": 100.0,
+      "sharpe": 1.11,
+      "rr": 0.37,
+      "message": "SESSION END \u2014 $+1,458 (+1.46%) \u00b7 equity $101,458 \u00b7 peak $101,458 \u00b7 max DD 0.00% \u00b7 win rate 100% \u00b7 R:R +0.37 \u00b7 Sharpe 1.11"
+    }
+  ],
+  "session_stats": {
+    "initial_risk_usd": 3982.5,
+    "wins": 2,
+    "losses": 0,
+    "win_rate_pct": 100.0,
+    "sharpe": 1.11,
+    "rr": 0.37,
+    "max_drawdown_pct": 0.0,
+    "peak_equity": 101457.5,
+    "final_equity": 101457.5,
+    "final_pnl": 1457.5,
+    "final_pnl_pct": 1.4575
+  },
+  "chart_annotations": {
+    "markers": [
+      {
+        "time": 1718200800,
+        "position": "belowBar",
+        "shape": "arrowUp",
+        "color": "#3d9cf5",
+        "text": "Entry",
+        "size": 2
+      },
+      {
+        "time": 1718202300,
+        "position": "aboveBar",
+        "shape": "circle",
+        "color": "#3dd68c",
+        "text": "Scale 1",
+        "size": 1
+      },
+      {
+        "time": 1718202600,
+        "position": "aboveBar",
+        "shape": "square",
+        "color": "#9fb0c3",
+        "text": "HWM \u00d714",
+        "size": 1
+      }
+    ],
+    "price_lines": [
+      {
+        "price": 20846.21,
+        "color": "#f0b429",
+        "title": "ORB high",
+        "kind": "orb_high"
+      },
+      {
+        "price": 20731.98,
+        "color": "#f0b429",
+        "title": "ORB low",
+        "kind": "orb_low"
+      },
+      {
+        "price": 20789.1,
+        "color": "#f0b429",
+        "title": "ORB mid",
+        "kind": "orb_mid"
+      },
+      {
+        "price": 20901.75,
+        "color": "#3dd68c",
+        "title": "Scale 1",
+        "kind": "scale_target"
+      },
+      {
+        "price": 20939.5,
+        "color": "#3dd68c",
+        "title": "Scale 2",
+        "kind": "scale_target"
+      },
+      {
+        "price": 20731.5,
+        "color": "#f5555d",
+        "title": "Stoploss",
+        "kind": "stop"
+      }
+    ],
+    "orb_complete_time": 1718199900,
+    "entry_time": 1718200800,
+    "orb": {
+      "high": 20846.21,
+      "low": 20731.98,
+      "range": 114.23,
+      "long_bias": true
+    },
+    "has_trade": true
+  },
+  "legs": [
+    {
+      "datetime": "2024-06-12T10:00:00-04:00",
+      "side": "entry",
+      "qty": 15,
+      "price": 20864.25,
+      "tag": "ORB-L",
+      "pnl": 0.0
+    },
+    {
+      "datetime": "2024-06-12T10:25:00-04:00",
+      "side": "exit",
+      "qty": 1,
+      "price": 20901.75,
+      "tag": "0.33x OR",
+      "pnl": 74.3
+    },
+    {
+      "datetime": "2024-06-12T10:30:00-04:00",
+      "side": "exit",
+      "qty": 14,
+      "price": 20914.0,
+      "tag": "HWM",
+      "pnl": 1383.2
+    }
+  ],
+  "summary": {
+    "symbol": "MNQ",
+    "entry_tf_min": 15,
+    "initial_equity": 100000,
+    "final_equity": 101447.0,
+    "net_pnl": 1447.0,
+    "net_return_pct": 1.45,
+    "total_entries": 1,
+    "total_exits": 2,
+    "win_rate_pct": 100.0,
+    "profit_factor": null,
+    "max_drawdown_pct": 0.0,
+    "max_drawdown_dollars": 0.0,
+    "final_account_value": 101447.0,
+    "trading_days": 1,
+    "trades_per_day": 1.0,
+    "avg_pnl_per_trade": 1447.0,
+    "exit_tags": {
+      "0.33x OR": 1,
+      "HWM": 1
+    },
+    "position_sizing": {
+      "avg_contracts": 15.0,
+      "min_contracts": 15,
+      "max_contracts": 15,
+      "risk_pct": 4.0,
+      "sizing_mode": "dynamic",
+      "note": "Each entry sized from equity \u00d7 4.0% risk \u00f7 stop distance (not a fixed contract count)."
+    },
+    "trade_outcomes": {
+      "total_trades": 1,
+      "breakdown": [
+        {
+          "key": "partial_stop_win",
+          "label": "Partial scale \u2192 stop (profit)",
+          "count": 1,
+          "pct": 100.0
+        }
+      ]
+    },
+    "bias_blocked_signals": 0,
+    "analytics": {
+      "sharpe_ratio": {
+        "suppressed": true,
+        "reason": "< 200 trades"
+      },
+      "cagr": {
+        "suppressed": true,
+        "reason": "< 200 trades"
+      },
+      "daily_return_std": null,
+      "r_multiple": {
+        "mean": 0.851,
+        "median": 0.851,
+        "p25": 0.851,
+        "p75": 0.851
+      },
+      "mae_mfe": {
+        "mae_pts_median": 19.65,
+        "mfe_pts_median": 51.78
+      },
+      "regime_breakdown": {
+        "suppressed": true,
+        "reason": "< 200 trades"
+      },
+      "bootstrap": {
+        "suppressed": true,
+        "reason": "< 200 trades"
+      },
+      "trade_count_gate": {
+        "min_required": 200,
+        "actual": 1,
+        "sufficient": false
+      }
+    },
+    "engine_config": {
+      "execution_enabled": true,
+      "data_source": "csv_ibkr",
+      "respect_holidays": true
+    }
+  },
+  "issues": [],
+  "in_issue_bank": false,
+  "equity_start": 100000,
+  "equity_end": 101457.5,
+  "equity_points": [
+    {
+      "time": 1718199000,
+      "equity": 100000
+    },
+    {
+      "time": 1718202300,
+      "equity": 100074.3
+    },
+    {
+      "time": 1718202600,
+      "equity": 101457.5
+    }
+  ],
+  "config": {
+    "symbol": "MNQ",
+    "orb_preset": "15m",
+    "orb_duration_mins": 15,
+    "orb_start": [
+      9,
+      30
+    ],
+    "orb_end": [
+      9,
+      45
+    ],
+    "orb_window_label": "9:30\u20139:45 ET",
+    "entry_tf_min": 15,
+    "max_trades_day": 1,
+    "breakout_buffer_ticks": 2,
+    "allow_reversal": false,
+    "scale_slot_tier_mults": [
+      0.33,
+      0.66,
+      1.0
+    ],
+    "scale_tier_mults": [
+      0.33,
+      0.66,
+      1.0
+    ],
+    "scale_limit_tier_mults": [
+      0.33,
+      0.66
+    ],
+    "scale_alloc_mode": "proportional",
+    "scale_pct_t1": 0.1,
+    "scale_pct_t2": 0.1,
+    "runner_slot": 3,
+    "runner_trail_after_scale": 1,
+    "runner_trail_hwm_ticks": 4,
+    "scale_exit_label": "10%/10% peel @ 33%/66% OR, rest runner HWM 4t@1",
+    "primary_entry_end": [
+      14,
+      30
+    ],
+    "no_trade_shutdown": [
+      14,
+      30
+    ],
+    "eod_close": [
+      15,
+      45
+    ],
+    "entry_window_label": "9:45\u201314:30 ET",
+    "label": "MNQ 15m \u00b7 breakout +2t \u00b7 1 trade/day \u00b7 entry 9:45\u201314:30 ET \u00b7 10%/10% peel @ 33%/66% OR, rest runner HWM 4t@1",
+    "dir_filter": true,
+    "avoid_wednesday": false,
+    "min_orb_range": 40.0,
+    "runner_trail_mode": "hwm",
+    "orb_stop_buffer_ticks": 2,
+    "max_daily_loss_pct": null,
+    "execution_logic_fingerprint": "2b2479fa87164c12",
+    "risk_pct": 4.0,
+    "validation_drawdown_limit_pct": 32.0,
+    "validation_drawdown_warn_pct": 25.0
+  },
+  "params": {
+    "capital": 100000,
+    "entry_tf": 15,
+    "slippage_points": 1.0,
+    "spread_ticks": 0
+  },
+  "bars_sample_note": "Full session has 78 bars; sample shows first 15 + last 3",
+  "bars": [
+    {
+      "time": 1718199000,
+      "open": 20761.41,
+      "high": 20799.39,
+      "low": 20731.98,
+      "close": 20797.79,
+      "volume": 20518.0
+    },
+    {
+      "time": 1718199300,
+      "open": 20797.25,
+      "high": 20814.64,
+      "low": 20774.78,
+      "close": 20808.49,
+      "volume": 15748.0
+    },
+    {
+      "time": 1718199600,
+      "open": 20808.22,
+      "high": 20846.21,
+      "low": 20803.67,
+      "close": 20845.67,
+      "volume": 15549.0
+    },
+    {
+      "time": 1718199900,
+      "open": 20845.4,
+      "high": 20861.19,
+      "low": 20843.26,
+      "close": 20860.38,
+      "volume": 16971.0
+    },
+    {
+      "time": 1718200200,
+      "open": 20860.38,
+      "high": 20871.09,
+      "low": 20849.15,
+      "close": 20849.95,
+      "volume": 11637.0
+    },
+    {
+      "time": 1718200500,
+      "open": 20849.95,
+      "high": 20869.75,
+      "low": 20848.61,
+      "close": 20856.37,
+      "volume": 8786.0
+    },
+    {
+      "time": 1718200800,
+      "open": 20856.37,
+      "high": 20870.28,
+      "low": 20847.81,
+      "close": 20863.33,
+      "volume": 9557.0
+    },
+    {
+      "time": 1718201100,
+      "open": 20863.06,
+      "high": 20866.27,
+      "low": 20847.01,
+      "close": 20852.63,
+      "volume": 7091.0
+    },
+    {
+      "time": 1718201400,
+      "open": 20852.89,
+      "high": 20878.84,
+      "low": 20844.6,
+      "close": 20875.9,
+      "volume": 8242.0
+    },
+    {
+      "time": 1718201700,
+      "open": 20875.9,
+      "high": 20891.68,
+      "low": 20873.23,
+      "close": 20879.38,
+      "volume": 8426.0
+    },
+    {
+      "time": 1718202000,
+      "open": 20879.11,
+      "high": 20898.37,
+      "low": 20872.69,
+      "close": 20896.23,
+      "volume": 6177.0
+    },
+    {
+      "time": 1718202300,
+      "open": 20895.96,
+      "high": 20913.09,
+      "low": 20890.35,
+      "close": 20912.55,
+      "volume": 8456.0
+    },
+    {
+      "time": 1718202600,
+      "open": 20912.55,
+      "high": 20916.03,
+      "low": 20900.24,
+      "close": 20911.48,
+      "volume": 7703.0
+    },
+    {
+      "time": 1718202900,
+      "open": 20911.48,
+      "high": 20911.75,
+      "low": 20876.17,
+      "close": 20879.38,
+      "volume": 7955.0
+    },
+    {
+      "time": 1718203200,
+      "open": 20879.91,
+      "high": 20897.03,
+      "low": 20861.99,
+      "close": 20870.28,
+      "volume": 8298.0
+    },
+    {
+      "time": 1718221500,
+      "open": 20819.72,
+      "high": 20865.47,
+      "low": 20801.26,
+      "close": 20857.98,
+      "volume": 8083.0
+    },
+    {
+      "time": 1718221800,
+      "open": 20858.24,
+      "high": 20885.53,
+      "low": 20824.81,
+      "close": 20861.19,
+      "volume": 13249.0
+    },
+    {
+      "time": 1718222100,
+      "open": 20860.65,
+      "high": 20898.91,
+      "low": 20852.36,
+      "close": 20857.71,
+      "volume": 20073.0
+    }
+  ]
+}
